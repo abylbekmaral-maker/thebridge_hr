@@ -1,0 +1,398 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f6f9;
+    color: #172b42;
+    font-family: "Pretendard", "Apple SD Gothic Neo",
+                 "Noto Sans KR", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 45px 24px 25px;
+}
+
+/* Заголовок */
+
+.intro {
+    margin-bottom: 30px;
+}
+
+.intro h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    color: #142b46;
+}
+
+.intro p {
+    margin: 0;
+    font-size: 13px;
+    color: #84909e;
+}
+
+/* Даты */
+
+.date-section {
+    margin-bottom: 25px;
+}
+
+.date-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.date-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-title h2 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.weekday {
+    font-size: 13px;
+    color: #788493;
+}
+
+.count {
+    font-size: 12px;
+    color: #788493;
+}
+
+/* Карточки кандидатов */
+
+.candidate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.candidate-card {
+    background: #ffffff;
+    border: 1px solid #e0e5eb;
+    border-radius: 9px;
+    padding: 18px;
+    min-width: 0;
+    transition: box-shadow 0.2s ease;
+}
+
+.candidate-card:hover {
+    box-shadow: 0 4px 15px rgba(20, 43, 70, 0.05);
+}
+
+.candidate-name {
+    margin: 0 0 5px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #142b46;
+}
+
+.candidate-name-ru {
+    margin: 0;
+    font-size: 12px;
+    color: #8b95a1;
+    overflow-wrap: anywhere;
+}
+
+/* Время собеседования */
+
+.time-info {
+    margin-top: 18px;
+    margin-bottom: 16px;
+}
+
+.time-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-size: 12px;
+    color: #687687;
+}
+
+.time-row strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: #142b46;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Резюме */
+
+.resume-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.resume-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.resume-actions a {
+    display: inline-flex;
+    align-items: center;
+    color: #52677e;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.resume-actions a:hover {
+    color: #142b46;
+    text-decoration: underline;
+}
+
+.resume-actions svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* Согласование даты — Арина */
+
+.pending-section {
+    background: #eaf0f7;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 25px;
+}
+
+.pending-section h2 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.pending-text {
+    color: #788493;
+    font-size: 12px;
+    margin: 14px 0;
+}
+
+/* Нижняя часть страницы */
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #8793a2;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* Версия для телефона */
+
+@media (max-width: 600px) {
+    .container {
+        padding: 28px 16px;
+    }
+
+    .candidate-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .intro h1 {
+        font-size: 28px;
+    }
+
+    .candidate-card {
+        padding: 16px;
+    }
+}
+body {
+    background: #f1f4f8;
+    color: #142b46;
+}
+
+.intro p {
+    color: #65758a;
+}
+
+.candidate-card {
+    border: 1px solid #d8e0e9;
+    box-shadow: 0 3px 12px rgba(20, 43, 70, 0.06);
+}
+
+.candidate-name {
+    font-weight: 700;
+}
+
+.candidate-name-ru {
+    color: #687687;
+}
+
+.weekday,
+.count,
+.time-row {
+    color: #52647a;
+}
+
+.time-row strong {
+    font-weight: 700;
+}
+
+.resume-actions a {
+    color: #294b70;
+}
+
+.candidate-card:hover {
+    border-color: #a5b7cb;
+    box-shadow: 0 5px 16px rgba(20, 43, 70, 0.09);
+}
+.intro {
+    background: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 24px 28px;
+}
+
+.intro::before,
+.intro::after {
+    display: none;
+}
+/* Compact layout */
+
+.container {
+    max-width: 1000px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+.intro {
+    padding: 20px 26px;
+    margin-bottom: 24px;
+}
+
+.intro h1 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.intro p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.candidate-card {
+    padding: 16px 20px;
+    border-radius: 10px;
+}
+
+.candidate-card h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.candidate-card p {
+    margin-top: 4px;
+    margin-bottom: 8px;
+}
+
+.candidate-card a {
+    font-size: 13px;
+}
+/* Compact candidate cards */
+
+.candidate-card {
+    padding: 14px 20px;
+}
+
+.candidate-card .candidate-name {
+    margin: 0 0 4px;
+}
+
+.candidate-card .candidate-name-ru {
+    margin: 0;
+}
+
+/* Время собеседования */
+
+.time-info {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e0e5eb;
+}
+
+.time-row {
+    margin-bottom: 4px;
+}
+
+.time-row:last-child {
+    margin-bottom: 0;
+}
+
+/* Резюме */
+
+.resume-row {
+    margin-top: 5px;
+}
+
+.date-section {
+    margin-bottom: 20px;
+}
+.candidate-card .candidate-position {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: #687687;
+    line-height: 1.5;
+}
+
+.candidate-position span {
+    color: #294b70;
+    font-weight: 500;
+}
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .container {
+        padding: 20px 14px;
+    }
+
+    .intro {
+        padding: 18px;
+        margin-bottom: 20px;
+    }
+
+    .intro h1 {
+        font-size: 25px;
+    }
+
+    .candidate-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .candidate-card {
+        padding: 16px;
+    }
+
+    .candidate-position {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .date-title h2 {
+        font-size: 21px;
+    }
+
+    .pending-section {
+        padding: 12px;
+    }
+}
