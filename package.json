@@ -1,0 +1,13 @@
+{
+  "name": "thebridge-hr",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "express-rate-limit": "^8.0.0"
+  }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>면접 일정</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eef2f5;
+            font-family: -apple-system, BlinkMacSystemFont,
+                         "Malgun Gothic", sans-serif;
+            padding: 24px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 360px;
+            padding: 32px;
+            background: #ffffff;
+            border: 1px solid #dce2e8;
+            border-radius: 16px;
+        }
+
+        h1 {
+            margin: 0 0 26px;
+            text-align: center;
+            font-size: 26px;
+            color: #142b42;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #dce2e8;
+            border-radius: 9px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #142b42;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 16px;
+            border: none;
+            border-radius: 9px;
+            background: #142b42;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #203d59;
+        }
+
+        .error {
+            color: #b94a48;
+            font-size: 13px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1>면접 일정</h1>
+
+        <form action="/login" method="POST">
+
+            <input
+                type="password"
+                name="password"
+                placeholder="비밀번호"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">확인</button>
+
+        </form>
+
+        <p class="error" id="error" hidden>
+            비밀번호가 올바르지 않습니다.
+        </p>
+
+    </div>
+
+    <script>
+        if (new URLSearchParams(location.search).has("error")) {
+            document.getElementById("error").hidden = false;
+        }
+    </script>
+
+</body>
+</html>
