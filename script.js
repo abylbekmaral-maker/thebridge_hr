@@ -12,6 +12,15 @@ const schedule = [
                 ru: "Эльзята резюме(1).pdf"
             },
             {
+                name: "막심 보브로프 (Bobrov & Partners)",
+                russian: "Максим Бобров",
+                position: "변호사",
+                moscow: "11:00",
+                korea: "17:00",
+                kr: "Bobrov & Partners_이력서.pdf",
+                ru: "Bobrov & Partners.pdf"
+            },
+            {
                 name: "다닐 이바노비치 카르푸시킨",
                 russian: "Карпушкин Данил Иванович",
                 moscow: "13:00",
@@ -28,29 +37,22 @@ const schedule = [
                 ru: "СнегурНикита_резюме.pdf"
             }
         ]
-    },
-    {
-        date: "12.29",
-        day: "화요일",
-        note: "아리나 복귀 일정에 맞춰 다른 지원자들의 면접 일정을 조정 중입니다.",
-        candidates: [
-            {
-                name: "바가우트디노바 레나타 아자토브나",
-                russian: "Багаутдинова Рената Азатовна",
-                kr: "레나타_이력서.pdf",
-                ru: "Багаутдинова Рената Азатовна.pdf"
-            },
-            {
-                name: "비류코프 아르툠",
-                russian: "Бирюков Артём Дмитриевич",
-                kr: "아르툠_이력서.pdf",
-                ru: "Бирюков Артём Дмитриевич.pdf"
-            }
-        ]
     }
 ];
 
 const pending = [
+    {
+        name: "바가우트디노바 레나타 아자토브나",
+        russian: "Багаутдинова Рената Азатовна",
+        kr: "레나타_이력서.pdf",
+        ru: "Багаутдинова Рената Азатовна.pdf"
+    },
+    {
+        name: "비류코프 아르툠",
+        russian: "Бирюков Артём Дмитриевич",
+        kr: "아르툠_이력서.pdf",
+        ru: "Бирюков Артём Дмитриевич.pdf"
+    },
     {
         name: "플라시코바 아리나",
         russian: "Плашкова Арина",
@@ -110,7 +112,7 @@ function candidateCard(person, isPending = false) {
 
             <p class="candidate-position">
                 채용 직무:
-                <span>이커머스 담당자 (E-commerce Marketplace Manager) 매니저</span>
+                <span>${person.position || "이커머스 담당자 (E-commerce Marketplace Manager) 매니저"}</span>
             </p>
 
             ${isPending || !person.moscow ? `
@@ -158,17 +160,6 @@ container.innerHTML = schedule.map(group => `
 
         </div>
 
-        ${group.note ? `
-            <p style="
-                font-size: 13px;
-                color: #64748b;
-                line-height: 1.6;
-                margin: 0 0 14px;
-            ">
-                ${group.note}
-            </p>
-        ` : ""}
-
         <div class="candidate-grid">
             ${group.candidates.map(person =>
                 candidateCard(person)
@@ -185,6 +176,15 @@ container.innerHTML += `
             <h2>면접 일정 조율 중</h2>
             <span class="count">${pending.length}명</span>
         </div>
+
+        <p style="
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.6;
+            margin: 0 0 14px;
+        ">
+            아리나 복귀 일정에 맞춰 나머지 지원자들의 면접 일정을 조율 중입니다.
+        </p>
 
         <div class="candidate-grid">
             ${pending.map(person =>
