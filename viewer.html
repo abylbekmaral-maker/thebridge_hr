@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>이력서 보기</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #edf0f5;
+            font-family: Arial, sans-serif;
+            color: #182438;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: #182438;
+            color: white;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        #pages {
+            max-width: 900px;
+            margin: 12px auto;
+            padding: 0 8px;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin-bottom: 12px;
+            background: white;
+            box-shadow: 0 2px 10px #0002;
+        }
+
+        #status {
+            text-align: center;
+            padding: 24px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="/">← 목록</a>
+    <strong>이력서 보기</strong>
+    <a id="download" download>다운로드</a>
+</header>
+
+<div id="status">이력서를 불러오는 중입니다...</div>
+<div id="pages"></div>
+
+<script type="module">
+    const status = document.getElementById("status");
+
+    try {
+        const base =
+            "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
+
+        const pdfjsLib = await import(base + "pdf.min.mjs");
+
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            base + "pdf.worker.min.mjs";
+
+        const file = new URLSearchParams(location.search).get("file");
+
+        if (!file || /[\\/]/.test(file) || !file.toLowerCase().endsWith(".pdf")) {
+            throw new Error("Invalid file");
+        }
+
+        const path = "/resumes/" + encodeURIComponent(file);
+
+        document.getElementById("download").href = path;
+
+        const pdf = await pdfjsLib.getDocument({
+            url: path,
+            isEvalSupported: false
+        }).promise;
+
+        for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const viewport = page.getViewport({ scale: 1.8 });
+
+            const canvas = document.createElement("canvas");
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+
+            document.getElementById("pages").appendChild(canvas);
+
+            await page.render({
+                canvasContext: canvas.getContext("2d"),
+                viewport: viewport
+            }).promise;
+
+            status.style.display = "none";
+        }
+
+    } catch (error) {
+        status.style.display = "block";
+        status.textContent =
+            "이력서를 불러올 수 없습니다. 다시 로그인하거나 다운로드해 주세요.";
+    }
+</script>
+
+</body>
+</html>
