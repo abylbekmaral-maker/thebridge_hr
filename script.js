@@ -75,10 +75,8 @@ function resumeRow(label, filename) {
             <span>${label}</span>
 
             <div class="resume-actions">
-                <a href="${path}"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    보기
+                <a href="/viewer.html?file=${encodeURIComponent(filename)}">
+                   보기
                 </a>
 
                 <a href="${path}"
