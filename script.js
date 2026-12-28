@@ -3,14 +3,15 @@ const schedule = [
         date: "12.28",
         day: "월요일",
         candidates: [
-            {
-                name: "카샤카노바 엘쟈타 알렉세예브나",
-                russian: "Кашаканова Эльзята Алексеевна",
-                moscow: "09:30",
-                korea: "15:30",
-                kr: "엘쟈타_이력서.pdf",
-                ru: "Эльзята резюме(1).pdf"
-            },
+           {
+    name: "카샤카노바 엘쟈타 알렉세예브나",
+    russian: "Кашаканова Эльзята Алексеевна",
+    position: "마케팅 전문가",
+    moscow: "09:30",
+    korea: "15:30",
+    kr: "엘쟈타_이력서.pdf",
+    ru: "Эльзята резюме(1).pdf"
+},
             {
                 name: "막심 보브로프 (Bobrov & Partners)",
                 russian: "Максим Бобров",
