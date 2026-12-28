@@ -12,15 +12,15 @@ const schedule = [
     kr: "엘쟈타_이력서.pdf",
     ru: "Эльзята резюме(1).pdf"
 },
-            {
-                name: "막심 보브로프 (Bobrov & Partners)",
-                russian: "Максим Бобров",
-                position: "변호사",
-                moscow: "11:00",
-                korea: "17:00",
-                kr: "Bobrov & Partners_이력서.pdf",
-                ru: "Bobrov & Partners.pdf"
-            },
+        {
+    name: "스베틀라나 말체바",
+    russian: "Светлана Мальцева",
+    position: "변호사",
+    moscow: "11:00",
+    korea: "17:00",
+    kr: "",
+    ru: ""
+},
             {
                 name: "다닐 이바노비치 카르푸시킨",
                 russian: "Карпушкин Данил Иванович",
@@ -136,9 +136,8 @@ function candidateCard(person, isPending = false) {
                 </div>
             `}
 
-            ${resumeRow("한국어 이력서", person.kr)}
-            ${resumeRow("러시아어 원본", person.ru)}
-
+            ${person.kr ? resumeRow("한국어 이력서", person.kr) : ""}
+${person.ru ? resumeRow("러시아어 원본", person.ru) : ""}
         </article>
     `;
 }
