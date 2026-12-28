@@ -112,7 +112,9 @@ app.get("/style.css", (req, res) => {
 app.get("/script.js", (req, res) => {
     res.sendFile(path.join(__dirname, "script.js"));
 });
-
+app.get("/viewer.html", (req, res) => {
+    res.sendFile(path.join(__dirname, "viewer.html"));
+});
 app.use("/resumes", express.static(
     path.join(__dirname, "resumes")
 ));
