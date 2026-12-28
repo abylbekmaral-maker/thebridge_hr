@@ -4,12 +4,12 @@ const schedule = [
         day: "월요일",
         candidates: [
             {
-                name: "스네구르 니키타",
-                russian: "Снегур Никита",
-                moscow: "11:00",
-                korea: "17:00",
-                kr: "니키타_이력서 (1).pdf",
-                ru: "СнегурНикита_резюме.pdf"
+                name: "카샤카노바 엘쟈타 알렉세예브나",
+                russian: "Кашаканова Эльзята Алексеевна",
+                moscow: "09:30",
+                korea: "15:30",
+                kr: "엘쟈타_이력서.pdf",
+                ru: "Эльзята резюме(1).pdf"
             },
             {
                 name: "다닐 이바노비치 카르푸시킨",
@@ -18,26 +18,31 @@ const schedule = [
                 korea: "19:00",
                 kr: "다닐_이력서 (1).pdf",
                 ru: "Карпушкин Данил Иванович.pdf"
+            },
+            {
+                name: "스네구르 니키타",
+                russian: "Снегур Никита",
+                moscow: "14:00",
+                korea: "20:00",
+                kr: "니키타_이력서 (1).pdf",
+                ru: "СнегурНикита_резюме.pdf"
             }
         ]
     },
     {
         date: "12.29",
         day: "화요일",
+        note: "아리나 복귀 일정에 맞춰 다른 지원자들의 면접 일정을 조정 중입니다.",
         candidates: [
             {
                 name: "바가우트디노바 레나타 아자토브나",
                 russian: "Багаутдинова Рената Азатовна",
-                moscow: "12:00",
-                korea: "18:00",
                 kr: "레나타_이력서.pdf",
                 ru: "Багаутдинова Рената Азатовна.pdf"
             },
             {
                 name: "비류코프 아르툠",
                 russian: "Бирюков Артём Дмитриевич",
-                moscow: "14:00",
-                korea: "20:00",
                 kr: "아르툠_이력서.pdf",
                 ru: "Бирюков Артём Дмитриевич.pdf"
             }
@@ -69,14 +74,15 @@ const downloadIcon = `
 
 function resumeRow(label, filename) {
     const path = "resumes/" + encodeURIComponent(filename);
+    const viewer = "viewer.html?file=" + encodeURIComponent(filename);
 
     return `
         <div class="resume-row">
             <span>${label}</span>
 
             <div class="resume-actions">
-                <a href="/viewer.html?file=${encodeURIComponent(filename)}">
-                   보기
+                <a href="${viewer}">
+                    보기
                 </a>
 
                 <a href="${path}"
@@ -101,13 +107,15 @@ function candidateCard(person, isPending = false) {
             <p class="candidate-name-ru">
                 ${person.russian}
             </p>
-            <p class="candidate-position">
-    채용 직무: <span>이커머스 담당자 (E-commerce Marketplace Manager) 매니저</span>
-</p>
 
-            ${isPending ? `
+            <p class="candidate-position">
+                채용 직무:
+                <span>이커머스 담당자 (E-commerce Marketplace Manager) 매니저</span>
+            </p>
+
+            ${isPending || !person.moscow ? `
                 <p class="pending-text">
-                    면접 일정 조율 중입니다.
+                    면접 시간 조율 중입니다.
                 </p>
             ` : `
                 <div class="time-info">
@@ -149,6 +157,17 @@ container.innerHTML = schedule.map(group => `
             </span>
 
         </div>
+
+        ${group.note ? `
+            <p style="
+                font-size: 13px;
+                color: #64748b;
+                line-height: 1.6;
+                margin: 0 0 14px;
+            ">
+                ${group.note}
+            </p>
+        ` : ""}
 
         <div class="candidate-grid">
             ${group.candidates.map(person =>
